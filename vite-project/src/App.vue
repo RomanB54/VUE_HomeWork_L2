@@ -1,30 +1,60 @@
-<script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+<script setup>
+import { ref } from 'vue';
+
+const inputColor = ref();
+
+const showList = ref(true);
+const showAge = ref(null);
+const textColor = ref('black');
+const hoverIndex = ref(null);
+
+const users = [
+  {name: "Sam", age: "25"},
+  {name: "Tony", age: "26"},
+  {name: "Jane", age: "29"},
+  {name: "Ron", age: "40"},]
+
+function changeColorText () {
+  textColor.value = inputColor.value;
+}
+
+function onMouseOver(index) {
+  hoverIndex.value = index;
+}
+
+function onMouseOut () {
+  hoverIndex.value = null;
+}
+
+function hideList () {
+  showList.value = !showList.value;
+}
+
+function showOrHideAge (index) {
+  showAge.value = showAge.value === index ? null : index ;
+}
 </script>
 
 <template>
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
+  <div class = "main">
+    <h1>User list</h1>
+    <button v-on:click="hideList()">Show list</button>
+    <input type="text" v-model="inputColor"></input>
+    <button v-on:click="changeColorText()">Change color</button>
+    <ol v-show="showList">
+      <li v-for="(user, i) in users" key ="i" @mouseover="onMouseOver(i)"
+       @mouseout="onMouseOut()"
+      :class="{ userLiOnMouseOver: hoverIndex === i }"
+      @click=showOrHideAge(i)>{{user.name}} <span v-if="showAge === i">(Age : {{ user.age }})
+      </span> </li>
+    </ol>
   </div>
-  <HelloWorld msg="Vite + Vue" />
 </template>
 
 <style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+
+.userLiOnMouseOver {
+  color: v-bind(textColor);
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
-}
+
 </style>
